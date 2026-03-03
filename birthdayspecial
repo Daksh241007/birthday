@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>hey… 🌙</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+  margin: 0;
+  height: 100vh;
+  background:
+    linear-gradient(
+      rgba(5, 10, 20, 0.75),
+      rgba(5, 10, 20, 0.85)
+    ),
+    url("bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Arial', sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+    .box {
+      width: 320px;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      margin-top: 25px;
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      background: #ff5c8a;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    input {
+      margin-top: 15px;
+      padding: 10px;
+      width: 90%;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" id="screen1">
+    <h3>hey… aaje thodu special chhe 🌙</h3>
+    <button class="btn" onclick="next()">aagad jaiye?</button>
+  </div>
+
+  <div class="box" id="screen2" style="display:none;">
+    <p>
+      birthday toh chhe hi…<br>
+      pan pehla ek nanu question
+    </p>
+
+    <p><b>tu aaje kem chhe??</b></p>
+
+    <input type="text" id="mood" placeholder="yaha likh sakti hai…" />
+    <br>
+    <button class="btn" onclick="reply()">send</button>
+
+    <p id="reply" style="margin-top:20px;"></p>
+  </div>
+
+<script>
+  function next() {
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+  }
+
+  function reply() {
+    document.getElementById("reply").innerHTML =
+      "samajh aayu.<br>bas etlu yaad rakhje —<br>tu alone nathi.";
+  }
+</script>
+
+</body>
+</html>
